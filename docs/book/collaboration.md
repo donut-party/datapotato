@@ -17,7 +17,7 @@ guidelines:
   discretion to merge these release, with the caveat that changes to
   the v2 API should be discussed with the Reify team.
 * I'd like for PR review to begin within a week. Once everything looks
-  good, we'll merge into master, circleci will deploy the release,
+  good, we'll merge into master, GitHub Actions will deploy the release,
   and we'll all party :D
 * After creating a release, we’ll update the `develop` branch by
   incrementing the version number and appending -SNAPSHOT

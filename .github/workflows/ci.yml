@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, release]
+  pull_request:
+  workflow_dispatch:
+
+# One job per module; each builds and deploys its own jar from its own
+# subdirectory.
+jobs:
+  datapotato:
+    uses: donut-party/shared-workflows/.github/workflows/clojure-lib.yml@v1
+    secrets: inherit
+    with:
+      working-directory: datapotato
+      test-cljs: true
+  datapotato-clojure-java-jdbc:
+    uses: donut-party/shared-workflows/.github/workflows/clojure-lib.yml@v1
+    secrets: inherit
+    with:
+      working-directory: datapotato-clojure-java-jdbc
+      test-cljs: false
+  datapotato-datomic:
+    uses: donut-party/shared-workflows/.github/workflows/clojure-lib.yml@v1
+    secrets: inherit
+    with:
+      working-directory: datapotato-datomic
+      test-cljs: false
+  datapotato-fluree:
+    uses: donut-party/shared-workflows/.github/workflows/clojure-lib.yml@v1
+    secrets: inherit
+    with:
+      working-directory: datapotato-fluree
+      test-cljs: false
+  datapotato-next-jdbc:
+    uses: donut-party/shared-workflows/.github/workflows/clojure-lib.yml@v1
+    secrets: inherit
+    with:
+      working-directory: datapotato-next-jdbc
+      test-cljs: false
+  # xtdb's test suite hangs in CI, so only build (and deploy) its jar.
+  datapotato-xtdb:
+    uses: donut-party/shared-workflows/.github/workflows/clojure-lib.yml@v1
+    secrets: inherit
+    with:
+      working-directory: datapotato-xtdb
+      test-cljs: false
+      test-clj: false
